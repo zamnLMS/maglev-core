@@ -22,6 +22,11 @@
     current_locale: Maglev::I18n.current_locale,
   ) if maglev_site.many_locales? %>
 
+  <%= link_to current_maglev_page_urls[:preview], target: '_blank', rel: 'noopener', class: maglev_button_classes(color: :secondary, class: 'gap-2 shrink-0') do %>
+    <%= render Maglev::Uikit::IconComponent.new(name: 'preview', size: '1.125rem') %>
+    <%= t('maglev.editor.header_nav.preview_site') %>
+  <% end %>
+
   <%= turbo_frame_tag dom_id(current_maglev_page, 'topbar-publish-button'), data: { turbo_sync: true } do %>
     <%= render 'layouts/maglev/editor/topbar/publish_button' %>  
   <% end %>
