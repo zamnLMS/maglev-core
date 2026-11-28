@@ -1,7 +1,7 @@
 <div 
   id="page-layout"   
   data-controller="uikit-page-layout"
-  data-action="turbo:before-render@window->uikit-page-layout#vtPair"
+  data-action="turbo:before-render@window->uikit-page-layout#vtPair client:page:clicked@window->uikit-page-layout#close"
   class="<%= wrapper_classes %>"
   <%= expanded ? 'data-expanded' : 'data-not-expanded' %>  
 >
@@ -29,7 +29,7 @@
           <% end %>
         </turbo-frame>
 
-        <%= link_to back_path, class: 'h-7 w-7 flex items-center justify-center rounded-full focus:outline-none transition-colors duration-200 relative -end-2 bg-gray-600/0 hover:text-gray-900 text-gray-800 hover:bg-gray-600/10', data: { turbo_frame: '_top' } do %>
+        <%= link_to back_path, class: 'h-7 w-7 flex items-center justify-center rounded-full focus:outline-none transition-colors duration-200 relative -end-2 bg-gray-600/0 hover:text-gray-900 text-gray-800 hover:bg-gray-600/10', data: { turbo_frame: '_top', uikit_page_layout_target: 'closeLink' } do %>
           <%= render Maglev::Uikit::IconComponent.new(name: 'close', size: '1.15rem') %>
         <% end %>
       </div>

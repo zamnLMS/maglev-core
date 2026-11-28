@@ -1,11 +1,16 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
+  static targets = ['closeLink']
 
   connect() {
     this.updateBodyDataset(this.element.dataset.expanded)
   }
-  
+
+  close() {
+    this.closeLinkTarget.click()
+  }
+
   vtPair(event) {
     const oldDoc = document
     const newBody = event.detail.newBody

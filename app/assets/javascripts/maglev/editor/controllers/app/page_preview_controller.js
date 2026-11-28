@@ -58,6 +58,10 @@ export default class extends Controller {
     this.updateEmptyMessageState()
   }
 
+  clickAroundPage() {
+    window.dispatchEvent(new CustomEvent('client:page:clicked'))
+  }
+
   // Preview markup lives outside the Turbo morph root (#root), so the iframe persists while <head>
   // meta updates. Reading meta on turbo:load can race; we debounce. After Back, compare the live
   // iframe document URL (same-origin) to meta, not only the src attribute.

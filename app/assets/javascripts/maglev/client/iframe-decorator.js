@@ -58,6 +58,11 @@ export const start = (config) => {
     }
   })
 
+  addEventListener(previewDocument.body, 'click', (event) => {
+    if (event.target.closest('[data-maglev-id], [data-maglev-block-id]')) return
+    postMessageToEditor('page:clicked')
+  })
+
   // pointer move
   addEventListener(previewDocument, 'pointermove', (event) => {
     lastCursorPosition.x = event.pageX
