@@ -2,7 +2,7 @@
   <%= link_to href, link_html_options do %>
     <%= render Maglev::Uikit::IconComponent.new(name: icon, size: icon_size) %>
     <% if caption.present? %>
-      <span class="text-xs font-medium leading-tight whitespace-nowrap"><%= caption %></span>
+      <span class="text-xs font-medium leading-tight text-center"><%= caption %></span>
     <% end %>
   <% end %>
 </li>

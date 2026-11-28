@@ -30,6 +30,7 @@
         leave_editor_tooltip: "Voltar para o aplicativo principal"
         list_pages_label: "Páginas"
         manage_page_sections_label: "Seções"
+        add_section_label: "Adicionar seção"
         edit_style_label: "Estilo"
         open_image_library_label: "Imagens"
         leave_editor_label: "Voltar"
