@@ -27,10 +27,15 @@ module Maglev
             @icon_size = options[:icon_size] || '1.5rem'
             @position = options[:position] || :top
             @data = options[:data]
+            @close_path = options[:close_path]
           end
 
           def active?
             @active
+          end
+
+          def href
+            active? && @close_path ? @close_path : path
           end
 
           def top?

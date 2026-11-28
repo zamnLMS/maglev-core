@@ -5,6 +5,7 @@
   label: t('maglev.editor.sidebar_nav.list_pages_tooltip'),
   caption: t('maglev.editor.sidebar_nav.list_pages_label'),
   options: {
+    close_path: editor_real_root_path(maglev_editing_route_context),
     data: { controller: 'prevent-same-path' }
   }
 ) %>
@@ -14,7 +15,10 @@
   icon: 'stack',
   active: controller_name == 'sections',
   label: t('maglev.editor.sidebar_nav.manage_page_sections_tooltip'),
-  caption: t('maglev.editor.sidebar_nav.manage_page_sections_label')
+  caption: t('maglev.editor.sidebar_nav.manage_page_sections_label'),
+  options: {
+    close_path: editor_real_root_path(maglev_editing_route_context)
+  }
 ) %>
 
 <% sidebar.with_link(
@@ -25,6 +29,7 @@
   caption: t('maglev.editor.sidebar_nav.edit_style_label'),
   options: {
     icon_size: '1.25rem',
+    close_path: editor_real_root_path(maglev_editing_route_context),
     data: { controller: 'prevent-same-path' }
   }
 ) if maglev_theme.style? %>
