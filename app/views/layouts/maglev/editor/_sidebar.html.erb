@@ -1,12 +1,25 @@
+<% editing_current_page = controller_name == 'pages' && action_name == 'edit' && params[:id].to_s == current_maglev_page.id.to_s %>
+
 <% sidebar.with_link(
-  path: editor_pages_path(maglev_editing_route_context), 
-  icon: 'file_copy', 
-  active: controller_name == 'pages',
+  path: editor_pages_path(maglev_editing_route_context),
+  icon: 'file_copy',
+  active: controller_name == 'pages' && !editing_current_page,
   label: t('maglev.editor.sidebar_nav.list_pages_tooltip'),
   caption: t('maglev.editor.sidebar_nav.list_pages_label'),
   options: {
     close_path: editor_real_root_path(maglev_editing_route_context),
     data: { controller: 'prevent-same-path' }
+  }
+) %>
+
+<% sidebar.with_link(
+  path: edit_editor_page_path(current_maglev_page, maglev_editing_route_context),
+  icon: 'settings',
+  active: editing_current_page,
+  label: t('maglev.editor.header_nav.page_settings'),
+  caption: t('maglev.editor.header_nav.page_settings'),
+  options: {
+    close_path: editor_real_root_path(maglev_editing_route_context)
   }
 ) %>
 
