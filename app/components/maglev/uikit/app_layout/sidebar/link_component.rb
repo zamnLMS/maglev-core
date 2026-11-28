@@ -6,7 +6,7 @@ module Maglev
       module Sidebar
         class LinkComponent < Maglev::Uikit::BaseComponent
           LINK_BASE_CLASSES = [
-            'relative flex w-full min-h-11 items-center justify-center rounded py-3',
+            'relative flex w-full min-h-11 items-center justify-center rounded',
             'outline-none transition-colors duration-200',
             'focus-visible:ring-2 focus-visible:ring-editor-primary/50',
             'focus-visible:ring-offset-2 focus-visible:ring-offset-white'
@@ -16,13 +16,14 @@ module Maglev
 
           LINK_INACTIVE_CLASSES = 'text-black hover:bg-gray-100'
 
-          attr_reader :path, :icon, :icon_size, :active, :data, :label
+          attr_reader :path, :icon, :icon_size, :active, :data, :label, :caption
 
-          def initialize(path:, icon:, active: false, label: nil, options: {})
+          def initialize(path:, icon:, active: false, label: nil, caption: nil, options: {})
             @path = path
             @active = active
             @icon = icon
             @label = label
+            @caption = caption
             @icon_size = options[:icon_size] || '1.5rem'
             @position = options[:position] || :top
             @data = options[:data]
@@ -38,7 +39,7 @@ module Maglev
 
           def link_html_options
             {
-              class: link_classes(active: active?),
+              class: link_classes(active: active?, captioned: caption.present?),
               data: data,
               title: label.presence,
               aria: link_aria_attributes
@@ -50,7 +51,9 @@ module Maglev
               base: LINK_BASE_CLASSES,
               variants: {
                 active: LINK_ACTIVE_CLASSES,
-                '!active': LINK_INACTIVE_CLASSES
+                '!active': LINK_INACTIVE_CLASSES,
+                captioned: 'flex-col gap-1 py-2',
+                '!captioned': 'py-3'
               }
             ).render(...)
           end

@@ -3,6 +3,7 @@
   icon: 'file_copy', 
   active: controller_name == 'pages',
   label: t('maglev.editor.sidebar_nav.list_pages_tooltip'),
+  caption: t('maglev.editor.sidebar_nav.list_pages_label'),
   options: {
     data: { controller: 'prevent-same-path' }
   }
@@ -12,7 +13,8 @@
   path: editor_sections_path(maglev_editing_route_context), 
   icon: 'stack',
   active: controller_name == 'sections',
-  label: t('maglev.editor.sidebar_nav.manage_page_sections_tooltip')
+  label: t('maglev.editor.sidebar_nav.manage_page_sections_tooltip'),
+  caption: t('maglev.editor.sidebar_nav.manage_page_sections_label')
 ) %>
 
 <% sidebar.with_link(
@@ -20,6 +22,7 @@
   icon: 'drop',
   active: controller_name == 'style',
   label: t('maglev.editor.sidebar_nav.edit_style_tooltip'),
+  caption: t('maglev.editor.sidebar_nav.edit_style_label'),
   options: {
     icon_size: '1.25rem',
     data: { controller: 'prevent-same-path' }
@@ -30,6 +33,7 @@
   path: editor_assets_path, 
   icon: 'image',
   label: t('maglev.editor.sidebar_nav.open_image_library_tooltip'),
+  caption: t('maglev.editor.sidebar_nav.open_image_library_label'),
   options: {
     data: { turbo_frame: 'modal' }
   }
@@ -39,6 +43,7 @@
   path: editor_leave_path, 
   icon: 'logout',
   label: t('maglev.editor.sidebar_nav.leave_editor_tooltip'),
+  caption: t('maglev.editor.sidebar_nav.leave_editor_label'),
   options: {
     position: :bottom
   }

@@ -28,6 +28,11 @@ es:
         edit_style_tooltip: "Cambiar el estilo de tu sitio"
         open_image_library_tooltip: "Abrir la galería de imágenes"
         leave_editor_tooltip: "Volver a la aplicación principal"
+        list_pages_label: "Páginas"
+        manage_page_sections_label: "Secciones"
+        edit_style_label: "Estilo"
+        open_image_library_label: "Imágenes"
+        leave_editor_label: "Volver"
       page_preview:
         loading: "Cargando..."
         empty:

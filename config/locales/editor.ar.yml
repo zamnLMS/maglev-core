@@ -28,6 +28,11 @@ ar:
         edit_style_tooltip: "تغيير نمط موقعك"
         open_image_library_tooltip: "فتح معرض الصور"
         leave_editor_tooltip: "العودة إلى التطبيق الرئيسي"
+        list_pages_label: "الصفحات"
+        manage_page_sections_label: "الأقسام"
+        edit_style_label: "المظهر"
+        open_image_library_label: "الصور"
+        leave_editor_label: "عودة"
       page_preview:
         loading: "جاري التحميل..."
         empty:
